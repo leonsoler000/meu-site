@@ -1,0 +1,1116 @@
+bash
+
+cat > /mnt/user-data/outputs/riviera.html << 'ENDOFFILE'
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIVIERA — Resort Wear</title>
+<meta name="description" content="Riviera Resort Wear — Crafted for sunsets, destinations and unforgettable moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ────────────────────────────────────
+   TOKENS
+──────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --white:   #FFFFFF;
+  --off:     #FAFAF8;
+  --sand:    #F5F1EA;
+  --sand2:   #EAE5DC;
+  --navy:    #1B2A41;
+  --black:   #222222;
+  --muted:   #9A9DA4;
+  --gold:    #C8A97A;
+  --ease:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; width: 100%; }
+a   { text-decoration: none; color: inherit; }
+
+/* reveal */
+.rv {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+}
+.rv.in { opacity: 1; transform: none; }
+.d1{transition-delay:.10s}.d2{transition-delay:.20s}
+.d3{transition-delay:.30s}.d4{transition-delay:.40s}
+.d5{transition-delay:.15s}.d6{transition-delay:.28s}
+
+/* ────────────────────────────────────
+   HEADER — logo LEFT, nav center, icons right
+──────────────────────────────────── */
+#hdr {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 990;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  border-bottom: 1px solid transparent;
+  transition: background .5s var(--ease), border-color .5s var(--ease);
+}
+#hdr.stuck {
+  background: rgba(255,255,255,.97);
+  border-color: rgba(234,229,220,.8);
+  backdrop-filter: blur(14px);
+}
+
+/* Logo — left */
+.hdr-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: color .5s;
+  flex-shrink: 0;
+}
+#hdr.stuck .hdr-logo { color: var(--navy); }
+
+/* Nav — center, mega-menu capable */
+.hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hdr-nav > li { position: relative; }
+.hdr-nav > li > a {
+  display: block;
+  padding: 24px 18px;
+  font-size: 10.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--white);
+  transition: color .2s;
+  position: relative;
+}
+.hdr-nav > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 18px; left: 18px;
+  width: 0; height: 1px;
+  background: currentColor;
+  transition: width .3s var(--ease);
+}
+.hdr-nav > li:hover > a::after { width: calc(100% - 36px); }
+#hdr.stuck .hdr-nav > li > a { color: var(--black); }
+
+/* Mega / simple dropdown */
+.hdrop {
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: var(--white);
+  border-top: 2px solid var(--navy);
+  box-shadow: 0 20px 56px rgba(27,42,65,.10);
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
+  min-width: 180px;
+  padding: 24px 28px;
+}
+.hdr-nav > li:hover .hdrop {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.hdrop ul { list-style: none; }
+.hdrop ul li { margin-bottom: 12px; }
+.hdrop ul li:last-child { margin-bottom: 0; }
+.hdrop ul li a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s, padding-left .2s;
+  display: block;
+}
+.hdrop ul li a:hover { color: var(--navy); padding-left: 4px; }
+
+/* Mega drop — multi-col */
+.hdrop-mega {
+  display: grid;
+  grid-template-columns: repeat(3, 160px);
+  gap: 0;
+  min-width: 480px;
+  padding: 0;
+}
+.hdrop-mega .mcol {
+  padding: 28px 28px;
+  border-right: 1px solid var(--sand2);
+}
+.hdrop-mega .mcol:last-child { border-right: none; }
+.hdrop-mega .mcol-title {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sand2);
+}
+.hdrop-mega .mcol ul { list-style: none; }
+.hdrop-mega .mcol ul li { margin-bottom: 11px; }
+.hdrop-mega .mcol ul li a {
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  transition: color .2s, padding-left .2s; display: block;
+}
+.hdrop-mega .mcol ul li a:hover { color: var(--navy); padding-left: 4px; }
+
+/* Icons — right */
+.hdr-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.hdr-icon {
+  background: none; border: none; cursor: pointer;
+  color: var(--white); transition: color .5s, opacity .2s;
+  position: relative; padding: 2px;
+}
+#hdr.stuck .hdr-icon { color: var(--black); }
+.hdr-icon:hover { opacity: .65; }
+.cart-pip {
+  position: absolute; top: -3px; right: -3px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ────────────────────────────────────
+   HERO
+──────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100svh; min-height: 620px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg,rgba(27,42,65,.12) 0%,rgba(27,42,65,.58) 100%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=90') center/cover no-repeat;
+  transform: scale(1.06);
+  animation: hzoom 16s var(--ease) forwards;
+}
+@keyframes hzoom { to { transform: scale(1); } }
+
+.hero-body {
+  position: relative;
+  padding: 0 80px 96px;
+  color: var(--white);
+  max-width: 680px;
+}
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(255,255,255,.58); margin-bottom: 22px;
+  animation: fadeup .9s .4s both;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px,7.5vw,100px);
+  font-weight: 300; line-height: .92;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeup .9s .6s both;
+}
+.hero-title em { font-style: italic; }
+.hero-sub {
+  font-size: 13.5px; letter-spacing: .3px; line-height: 1.85;
+  color: rgba(255,255,255,.65); font-weight: 300;
+  max-width: 380px; margin-bottom: 52px;
+  animation: fadeup .9s .8s both;
+}
+.hero-btns { display: flex; gap: 14px; animation: fadeup .9s 1s both; }
+
+.btn-w {
+  background: var(--white); color: var(--navy);
+  border: none; padding: 15px 44px;
+  font-family: 'Inter',sans-serif; font-size: 10.5px;
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+  cursor: pointer; display: inline-block;
+  transition: background .3s, color .3s;
+}
+.btn-w:hover { background: var(--gold); color: var(--white); }
+
+.btn-gw {
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(255,255,255,.4);
+  padding: 15px 44px; font-family: 'Inter',sans-serif;
+  font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 400; cursor: pointer; display: inline-block;
+  transition: border-color .3s;
+}
+.btn-gw:hover { border-color: rgba(255,255,255,.9); }
+
+.hero-scroll {
+  position: absolute; bottom: 36px; right: 60px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: rgba(255,255,255,.42);
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  animation: fadeup .9s 1.2s both;
+}
+.scroll-bar {
+  width: 1px; height: 50px;
+  background: rgba(255,255,255,.22);
+  position: relative; overflow: hidden;
+}
+.scroll-bar::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 50%;
+  background: rgba(255,255,255,.7);
+  animation: sp 2.4s ease-in-out infinite;
+}
+@keyframes sp {
+  0%{transform:translateY(-100%);opacity:0}
+  20%{opacity:1} 80%{opacity:1}
+  100%{transform:translateY(200%);opacity:0}
+}
+@keyframes fadeup {
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:none}
+}
+
+/* ────────────────────────────────────
+   MARQUEE
+──────────────────────────────────── */
+.marquee-band {
+  overflow: hidden; background: var(--navy); padding: 14px 0;
+}
+.marquee-inner {
+  display: flex; gap: 60px; white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-inner span {
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,.28); flex-shrink: 0;
+}
+.marquee-inner .mg { color: var(--gold); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ────────────────────────────────────
+   SECTIONS
+──────────────────────────────────── */
+.sec { padding: 108px 80px; }
+.sec-sand { background: var(--sand); }
+.divider  { height: 1px; background: var(--sand2); margin: 0 80px; }
+
+.flex-head {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 60px;
+}
+.sh-eyebrow {
+  font-size: 10px; letter-spacing: 4.5px; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; margin-bottom: 12px;
+}
+.sh-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px,3.8vw,54px);
+  font-weight: 300; line-height: 1.0; color: var(--navy);
+}
+.sh-title em { font-style: italic; }
+.see-all {
+  font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 500; color: var(--navy);
+  border-bottom: 1px solid var(--navy); padding-bottom: 3px;
+  transition: color .2s, border-color .2s;
+}
+.see-all:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ────────────────────────────────────
+   PRODUCT CARDS
+──────────────────────────────────── */
+.pg4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px 28px; }
+.pg3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 52px 32px; }
+
+.pcard { cursor: pointer; }
+.pcard-img {
+  position: relative; overflow: hidden;
+  background: var(--sand);
+  aspect-ratio: 3/4; margin-bottom: 18px;
+}
+.psketch {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .55s var(--ease);
+}
+.psketch svg { width: 52%; height: 52%; opacity: .48; }
+.pphoto {
+  position: absolute; inset: 0;
+  object-fit: cover; width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity .55s var(--ease), transform .7s var(--ease);
+}
+.pcard:hover .pphoto  { opacity: 1; transform: scale(1.04); }
+.pcard:hover .psketch { opacity: 0; }
+.pquick {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(27,42,65,.88); color: var(--white);
+  border: none; padding: 13px;
+  font-family: 'Inter',sans-serif; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+  cursor: pointer;
+  transform: translateY(100%);
+  transition: transform .38s var(--ease), background .2s;
+}
+.pcard:hover .pquick { transform: translateY(0); }
+.pquick:hover { background: var(--gold); }
+.pwish {
+  position: absolute; top: 14px; right: 14px;
+  background: none; border: none; color: var(--white);
+  cursor: pointer; opacity: 0; transition: opacity .3s; padding: 2px;
+}
+.pcard:hover .pwish { opacity: 1; }
+.ptag {
+  font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 5px;
+}
+.pname {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 400; color: var(--navy); margin-bottom: 5px;
+}
+.pprice { font-size: 12.5px; color: var(--muted); }
+
+/* ────────────────────────────────────
+   PROMO BLOCK (moletons)
+──────────────────────────────────── */
+.promo {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 560px; margin: 0 80px;
+}
+.promo-img { position: relative; overflow: hidden; }
+.promo-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.88);
+  transition: transform .9s var(--ease), filter .5s;
+}
+.promo:hover .promo-img img { transform: scale(1.04); filter: saturate(1); }
+.promo-txt {
+  background: var(--navy);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 70px;
+}
+.promo-ey {
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,.3); margin-bottom: 18px;
+}
+.promo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px,4vw,60px);
+  font-weight: 300; line-height: .95;
+  color: var(--white); margin-bottom: 22px;
+}
+.promo-title em { font-style: italic; }
+.promo-body {
+  font-size: 13px; line-height: 1.9;
+  color: rgba(255,255,255,.45); font-weight: 300;
+  max-width: 320px; margin-bottom: 50px;
+}
+.btn-ow {
+  align-self: flex-start;
+  border: 1px solid rgba(255,255,255,.28); color: var(--white);
+  background: transparent; padding: 14px 38px;
+  font-family: 'Inter',sans-serif; font-size: 10.5px;
+  letter-spacing: 3px; text-transform: uppercase; cursor: pointer;
+  display: inline-block; transition: border-color .3s, background .3s;
+}
+.btn-ow:hover { border-color: var(--gold); background: var(--gold); }
+
+/* ────────────────────────────────────
+   DESTINATIONS STRIP
+──────────────────────────────────── */
+.dests {
+  background: var(--navy); padding: 68px 80px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.dest {
+  text-align: center; flex: 1;
+  border-right: 1px solid rgba(255,255,255,.07); padding: 0 20px;
+}
+.dest:last-child { border-right: none; }
+.dest-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 300;
+  color: var(--white); margin-bottom: 6px; letter-spacing: 1px;
+}
+.dest-loc {
+  font-size: 9.5px; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,.28);
+}
+
+/* ────────────────────────────────────
+   ACCESSORIES
+──────────────────────────────────── */
+.acess-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+}
+.atile {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1; cursor: pointer; background: var(--sand2);
+}
+.atile img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.85);
+  transition: transform .8s var(--ease), filter .5s;
+}
+.atile:hover img { transform: scale(1.06); filter: saturate(1); }
+.atile-info {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; padding: 28px;
+  background: linear-gradient(0deg,rgba(27,42,65,.68) 0%,transparent 60%);
+  opacity: 0; transition: opacity .35s;
+}
+.atile:hover .atile-info { opacity: 1; }
+.atile-cat {
+  font-size: 9.5px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 7px;
+}
+.atile-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 300; color: var(--white);
+}
+
+/* ────────────────────────────────────
+   NEWSLETTER — bottom right strip
+──────────────────────────────────── */
+.nl-strip {
+  background: var(--off);
+  border-top: 1px solid var(--sand2);
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 48px;
+}
+.nl-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--navy); letter-spacing: .5px; white-space: nowrap;
+}
+.nl-label em { font-style: italic; }
+.nl-form { display: flex; min-width: 340px; }
+.nl-input {
+  flex: 1; border: none;
+  border-bottom: 1.5px solid var(--sand2);
+  background: transparent; padding: 12px 0;
+  font-family: 'Inter',sans-serif; font-size: 12.5px;
+  color: var(--navy); outline: none; letter-spacing: .5px;
+  transition: border-color .3s;
+}
+.nl-input::placeholder { color: var(--muted); }
+.nl-input:focus { border-color: var(--navy); }
+.nl-btn {
+  background: none; border: none;
+  border-bottom: 1.5px solid var(--navy);
+  padding: 12px 0 12px 22px;
+  font-family: 'Inter',sans-serif; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 500; color: var(--navy); cursor: pointer;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.nl-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ────────────────────────────────────
+   FOOTER — redesigned
+──────────────────────────────────── */
+footer {
+  background: var(--navy);
+  padding: 72px 80px 44px;
+}
+
+.foot-top {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 40px;
+}
+
+/* Brand col */
+.foot-brand {}
+.foot-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 300;
+  letter-spacing: 9px; text-transform: uppercase;
+  color: var(--white); display: block; margin-bottom: 28px;
+}
+.foot-socials { display: flex; gap: 18px; align-items: center; }
+.foot-social {
+  color: rgba(255,255,255,.45);
+  transition: color .2s; display: flex; align-items: center;
+}
+.foot-social:hover { color: var(--gold); }
+.foot-social svg { width: 22px; height: 22px; }
+
+/* Footer link columns */
+.fcol-title {
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 500; margin-bottom: 22px;
+  display: block;
+}
+.flinks { list-style: none; }
+.flinks li { margin-bottom: 14px; }
+.flinks li a {
+  font-size: 12px; color: rgba(255,255,255,.42);
+  transition: color .2s; letter-spacing: .3px;
+}
+.flinks li a:hover { color: var(--gold); }
+
+/* Contact col special */
+.fcontact-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 16px;
+}
+.fcontact-item svg { flex-shrink: 0; margin-top: 1px; color: rgba(255,255,255,.3); }
+.fcontact-item a {
+  font-size: 12px; color: rgba(255,255,255,.42);
+  transition: color .2s; line-height: 1.5;
+}
+.fcontact-item a:hover { color: var(--gold); }
+
+/* Footer bottom */
+.foot-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: rgba(255,255,255,.2); letter-spacing: .8px;
+}
+.foot-bottom a { color: rgba(255,255,255,.2); transition: color .2s; }
+.foot-bottom a:hover { color: var(--gold); }
+
+/* ────────────────────────────────────
+   COOKIE BANNER
+──────────────────────────────────── */
+#ckb {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
+  background: rgba(255,255,255,.97);
+  border-top: 1px solid rgba(234,229,220,.9);
+  box-shadow: 0 -10px 40px rgba(27,42,65,.07);
+  backdrop-filter: blur(14px);
+  padding: 24px 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  transform: translateY(110%);
+  transition: transform .55s var(--ease);
+}
+#ckb.show { transform: none; }
+.ck-txt { flex: 1; }
+.ck-txt p { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 600px; }
+.ck-txt strong { color: var(--navy); font-weight: 500; }
+.ck-txt a { color: var(--navy); border-bottom: 1px solid rgba(27,42,65,.2); }
+.ck-acts { display: flex; gap: 12px; flex-shrink: 0; }
+.ck-ess {
+  background: none; border: 1px solid rgba(154,157,164,.35);
+  color: var(--muted); padding: 11px 22px;
+  font-family: 'Inter',sans-serif; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  transition: color .2s, border-color .2s; white-space: nowrap;
+}
+.ck-ess:hover { color: var(--navy); border-color: var(--muted); }
+.ck-acc {
+  background: var(--navy); color: var(--white); border: none;
+  padding: 11px 26px; font-family: 'Inter',sans-serif;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 500; cursor: pointer; transition: background .25s; white-space: nowrap;
+}
+.ck-acc:hover { background: var(--gold); }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="hdr">
+
+  <!-- Logo LEFT -->
+  <a href="#" class="hdr-logo">Riviera</a>
+
+  <!-- Nav CENTER with mega menus -->
+  <ul class="hdr-nav">
+
+    <!-- CLOTHING mega -->
+    <li>
+      <a href="#">Clothing</a>
+      <div class="hdrop hdrop-mega">
+        <div class="mcol">
+          <p class="mcol-title">Camisetas</p>
+          <ul>
+            <li><a href="#">Básicas</a></li>
+            <li><a href="#">Polo</a></li>
+            <li><a href="#">Linho</a></li>
+            <li><a href="#">Oversized</a></li>
+            <li><a href="#">Estampadas</a></li>
+          </ul>
+        </div>
+        <div class="mcol">
+          <p class="mcol-title">Shorts</p>
+          <ul>
+            <li><a href="#">Tactel</a></li>
+            <li><a href="#">Denim</a></li>
+            <li><a href="#">Linho</a></li>
+            <li><a href="#">Alfaiataria</a></li>
+            <li><a href="#">Cargo</a></li>
+          </ul>
+        </div>
+        <div class="mcol">
+          <p class="mcol-title">Moletons</p>
+          <ul>
+            <li><a href="#">Crewneck</a></li>
+            <li><a href="#">Hoodie</a></li>
+            <li><a href="#">Zip Full</a></li>
+            <li><a href="#">Fleece</a></li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <!-- ACCESSORIES -->
+    <li>
+      <a href="#">Accessories</a>
+      <div class="hdrop">
+        <ul>
+          <li><a href="#">Bonés</a></li>
+          <li><a href="#">Relógios</a></li>
+          <li><a href="#">Cintos</a></li>
+          <li><a href="#">Carteiras</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <!-- SHOES -->
+    <li>
+      <a href="#">Shoes</a>
+      <div class="hdrop">
+        <ul>
+          <li><a href="#">Tênis</a></li>
+          <li><a href="#">Mocassim</a></li>
+          <li><a href="#">Sandálias</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <!-- NEW & FEATURED -->
+    <li><a href="#">New &amp; Featured</a></li>
+
+    <!-- CONTACT -->
+    <li><a href="https://www.shortsco.com.br/contato/" target="_blank">Contact</a></li>
+
+    <!-- POLICIES -->
+    <li>
+      <a href="#">Policies</a>
+      <div class="hdrop">
+        <ul>
+          <li><a href="https://www.shortsco.com.br/politica-de-privacidade/" target="_blank">Privacidade</a></li>
+          <li><a href="https://shortsco.troque.app.br/" target="_blank">Trocas e Dev.</a></li>
+          <li><a href="https://www.shortsco.com.br/guia-de-medidas/" target="_blank">Guia de Medidas</a></li>
+        </ul>
+      </div>
+    </li>
+
+  </ul>
+
+  <!-- Icons RIGHT -->
+  <div class="hdr-icons">
+    <button class="hdr-icon" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </button>
+    <button class="hdr-icon" aria-label="Account">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+    <button class="hdr-icon" aria-label="Cart" style="position:relative">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-pip"></span>
+    </button>
+  </div>
+
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-body">
+    <p class="hero-eyebrow">Coleção Verão — 2026</p>
+    <h1 class="hero-title">Escape<br><em>the</em><br>Ordinary</h1>
+    <p class="hero-sub">Crafted for sunsets, destinations<br>and unforgettable moments.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-w">Shop Collection</a>
+      <a href="#" class="btn-gw">Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-inner">
+    <span>Mykonos</span><span>·</span>
+    <span class="mg">Riviera</span><span>·</span>
+    <span>Saint-Tropez</span><span>·</span>
+    <span>Capri</span><span>·</span>
+    <span>Tulum</span><span>·</span>
+    <span>Ibiza</span><span>·</span>
+    <span>Fernando de Noronha</span><span>·</span>
+    <span>Amalfi</span><span>·</span>
+    <span>Mykonos</span><span>·</span>
+    <span class="mg">Riviera</span><span>·</span>
+    <span>Saint-Tropez</span><span>·</span>
+    <span>Capri</span><span>·</span>
+    <span>Tulum</span><span>·</span>
+    <span>Ibiza</span><span>·</span>
+    <span>Fernando de Noronha</span><span>·</span>
+    <span>Amalfi</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══════════ CAMISETAS ══════════ -->
+<section class="sec rv">
+  <div class="flex-head">
+    <div>
+      <p class="sh-eyebrow">Essentials</p>
+      <h2 class="sh-title">Camisetas</h2>
+    </div>
+    <a href="#" class="see-all">Ver coleção completa</a>
+  </div>
+  <div class="pg4">
+
+    <div class="pcard rv d1">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 200" fill="none"><path d="M50 30 Q80 18 110 30 L130 55 L110 60 L110 170 L50 170 L50 60 L30 55Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M80 18 Q80 38 80 56" stroke="#1B2A41" stroke-width=".8"/><path d="M50 60 Q65 56 80 56 Q95 56 110 60" stroke="#1B2A41" stroke-width=".8" fill="none"/><path d="M58 92 L102 92" stroke="#1B2A41" stroke-width=".5" stroke-dasharray="3 5" opacity=".3"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=85" alt="Oxford Pima Cotton">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Camiseta</p><p class="pname">Oxford Pima Cotton</p><p class="pprice">R$ 189</p>
+    </div>
+
+    <div class="pcard rv d2">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 200" fill="none"><path d="M48 32 Q80 20 112 32 L132 58 L110 63 L110 172 L50 172 L50 63 L28 58Z" stroke="#1B2A41" stroke-width="1" fill="none"/><circle cx="80" cy="48" r="10" stroke="#1B2A41" stroke-width=".9" fill="none"/><path d="M70 58 Q80 64 90 58" stroke="#1B2A41" stroke-width=".7" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=85" alt="Classic Polo">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Camiseta</p><p class="pname">Classic Polo Piqué</p><p class="pprice">R$ 229</p>
+    </div>
+
+    <div class="pcard rv d3">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 200" fill="none"><path d="M50 35 Q80 24 110 35 L125 60 L105 65 L105 168 L55 168 L55 65 L35 60Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M80 24 L80 52" stroke="#1B2A41" stroke-width=".8"/><path d="M55 65 Q80 60 105 65" stroke="#1B2A41" stroke-width=".7" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=85" alt="Linen Crew">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Camiseta</p><p class="pname">Linen Crew Neck</p><p class="pprice">R$ 209</p>
+    </div>
+
+    <div class="pcard rv d4">
+      <div class="pcard-img" style="background:#EDF1F5;">
+        <div class="psketch"><svg viewBox="0 0 160 200" fill="none"><path d="M46 30 Q80 16 114 30 L136 60 L112 66 L112 175 L48 175 L48 66 L24 60Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M80 16 Q80 40 80 56" stroke="#1B2A41" stroke-width=".8"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=85" alt="Resort Oversized">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Camiseta</p><p class="pname">Resort Oversized</p><p class="pprice">R$ 249</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ PROMO MOLETONS ══════════ -->
+<section class="sec rv" style="padding-left:0;padding-right:0;">
+  <div class="promo">
+    <div class="promo-img">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=900&q=85" alt="Moletons Riviera">
+    </div>
+    <div class="promo-txt">
+      <p class="promo-ey">Inverno Mediterrâneo</p>
+      <h2 class="promo-title">Moletons<br><em>que definem</em><br>o momento</h2>
+      <p class="promo-body">Do crewneck ao hoodie — peças desenhadas para noites à beira-mar, jantares em marinas e o frescor das tardes no resort.</p>
+      <a href="#" class="btn-ow">Explorar Moletons</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ SHORTS 3×2 ══════════ -->
+<section class="sec rv">
+  <div class="flex-head">
+    <div>
+      <p class="sh-eyebrow">Summer Essentials</p>
+      <h2 class="sh-title">Shorts</h2>
+    </div>
+    <a href="#" class="see-all">Ver todos os shorts</a>
+  </div>
+  <div class="pg3">
+
+    <!-- Row 1 -->
+    <div class="pcard rv d1">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M30 30 L40 72 L120 72 L130 30 L100 24 Q80 34 60 24Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M40 72 L38 122 L76 122 L80 88 L84 122 L122 122 L120 72" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M60 24 Q80 16 100 24" stroke="#1B2A41" stroke-width=".8" fill="none"/><path d="M50 56 L110 56" stroke="#1B2A41" stroke-width=".5" stroke-dasharray="3 5" opacity=".26"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1591195853828-11db59a44f43?w=600&q=85" alt="Tactel Sport">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Tactel Sport</p><p class="pprice">R$ 149</p>
+    </div>
+
+    <div class="pcard rv d2">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M28 28 L38 72 L122 72 L132 28 L102 22 Q80 32 58 22Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M38 72 L36 122 L76 122 L80 88 L84 122 L124 122 L122 72" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M58 22 Q80 14 102 22" stroke="#1B2A41" stroke-width=".8" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1560243563-062bfc001d68?w=600&q=85" alt="Denim Relaxed">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Denim Relaxed</p><p class="pprice">R$ 179</p>
+    </div>
+
+    <div class="pcard rv d3">
+      <div class="pcard-img">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M32 30 L42 70 L118 70 L128 30 L98 24 Q80 33 62 24Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M42 70 L40 120 L77 120 L80 87 L83 120 L120 120 L118 70" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M62 24 Q80 16 98 24" stroke="#1B2A41" stroke-width=".8" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=600&q=85" alt="Linen Tailored">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Linen Tailored</p><p class="pprice">R$ 199</p>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="pcard rv d4">
+      <div class="pcard-img" style="background:#EDF1F5;">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M30 32 L40 70 L120 70 L130 32 L100 26 Q80 36 60 26Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M40 70 L38 118 L75 118 L80 84 L85 118 L122 118 L120 70" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M60 26 Q80 18 100 26" stroke="#1B2A41" stroke-width=".8" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=85" alt="Bermuda Classic">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Bermuda Classic</p><p class="pprice">R$ 169</p>
+    </div>
+
+    <div class="pcard rv d5">
+      <div class="pcard-img" style="background:#F0EDE8;">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M29 29 L39 69 L121 69 L131 29 L101 23 Q80 33 59 23Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M39 69 L37 119 L76 119 L80 85 L84 119 L123 119 L121 69" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M59 23 Q80 15 101 23" stroke="#1B2A41" stroke-width=".8" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1605518215878-c44b4d8b47f7?w=600&q=85" alt="Alfaiataria Slim">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Alfaiataria Slim</p><p class="pprice">R$ 219</p>
+    </div>
+
+    <div class="pcard rv d6">
+      <div class="pcard-img" style="background:#E8EDF2;">
+        <div class="psketch"><svg viewBox="0 0 160 145" fill="none"><path d="M31 31 L41 71 L119 71 L129 31 L99 25 Q80 35 61 25Z" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M41 71 L39 121 L76 121 L80 87 L84 121 L121 121 L119 71" stroke="#1B2A41" stroke-width="1" fill="none"/><path d="M61 25 Q80 17 99 25" stroke="#1B2A41" stroke-width=".8" fill="none"/></svg></div>
+        <img class="pphoto" src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=85" alt="Resort Cargo">
+        <button class="pquick">Adicionar ao Carrinho</button>
+        <button class="pwish" aria-label="Wishlist"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <p class="ptag">Short</p><p class="pname">Resort Cargo</p><p class="pprice">R$ 189</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ DESTINATIONS ══════════ -->
+<div class="dests rv">
+  <div class="dest"><p class="dest-name">Mykonos</p><p class="dest-loc">Grécia</p></div>
+  <div class="dest"><p class="dest-name">Saint-Tropez</p><p class="dest-loc">França</p></div>
+  <div class="dest"><p class="dest-name">Capri</p><p class="dest-loc">Itália</p></div>
+  <div class="dest"><p class="dest-name">Noronha</p><p class="dest-loc">Brasil</p></div>
+  <div class="dest"><p class="dest-name">Tulum</p><p class="dest-loc">México</p></div>
+</div>
+
+<!-- ══════════ ACESSÓRIOS ══════════ -->
+<section class="sec sec-sand rv">
+  <div class="flex-head">
+    <div>
+      <p class="sh-eyebrow" style="color:var(--gold)">The Details</p>
+      <h2 class="sh-title">Acessórios</h2>
+    </div>
+    <a href="#" class="see-all">Ver todos</a>
+  </div>
+  <div class="acess-grid">
+    <div class="atile"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&q=85" alt="Boné"><div class="atile-info"><p class="atile-cat">Boné</p><p class="atile-name">Classic Dad Hat</p></div></div>
+    <div class="atile"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500&q=85" alt="Relógio"><div class="atile-info"><p class="atile-cat">Relógio</p><p class="atile-name">Minimal Steel</p></div></div>
+    <div class="atile"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=85" alt="Tênis"><div class="atile-info"><p class="atile-cat">Calçado</p><p class="atile-name">Low Runner White</p></div></div>
+    <div class="atile"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=85" alt="Bag"><div class="atile-info"><p class="atile-cat">Bag</p><p class="atile-name">Canvas Tote</p></div></div>
+  </div>
+</section>
+
+<!-- ══════════ NEWSLETTER — bottom right ══════════ -->
+<div class="nl-strip rv">
+  <p class="nl-label">Acesso <em>exclusivo</em></p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Seu melhor e-mail">
+    <button class="nl-btn">Inscrever →</button>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="foot-top">
+
+    <!-- Brand + Socials -->
+    <div class="foot-brand">
+      <a href="#" class="foot-logo">Riviera</a>
+      <div class="foot-socials">
+        <!-- Instagram -->
+        <a href="https://instagram.com" target="_blank" class="foot-social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://tiktok.com" target="_blank" class="foot-social" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.77a4.85 4.85 0 0 1-1.01-.08z"/>
+          </svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5500000000000" target="_blank" class="foot-social" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sobre Nós -->
+    <div>
+      <span class="fcol-title">Sobre Nós</span>
+      <ul class="flinks">
+        <li><a href="https://www.shortsco.com.br/quem-somos/" target="_blank">Quem Somos</a></li>
+        <li><a href="https://shortsco.troque.app.br/" target="_blank">Trocas e Devoluções</a></li>
+        <li><a href="https://www.shortsco.com.br/contato/" target="_blank">Contato</a></li>
+        <li><a href="https://www.shortsco.com.br/guia-de-medidas/" target="_blank">Guia de Medidas</a></li>
+        <li><a href="https://www.shortsco.com.br/politica-de-privacidade/" target="_blank">Política de Privacidade</a></li>
+      </ul>
+    </div>
+
+    <!-- Institucionais -->
+    <div>
+      <span class="fcol-title">Institucionais</span>
+      <ul class="flinks">
+        <li><a href="#">Troca Fácil</a></li>
+        <li><a href="https://www.shortsco.com.br/guia-de-medidas/" target="_blank">Guia de Medidas</a></li>
+        <li><a href="https://www.shortsco.com.br/quem-somos/" target="_blank">Quem Somos</a></li>
+      </ul>
+    </div>
+
+    <!-- Entre em Contato -->
+    <div>
+      <span class="fcol-title">Entre em Contato</span>
+      <div class="fcontact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        <div>
+          <a href="tel:0000000000" target="_blank">00-00000-0000</a><br>
+          <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+      <div class="fcontact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:contato@riviera.com.br">contato@riviera.com.br</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot-bottom">
+    <span>© 2026 Riviera Resort Wear. Todos os direitos reservados.</span>
+    <span>
+      <a href="https://www.shortsco.com.br/politica-de-privacidade/" target="_blank">Privacidade</a>
+      &nbsp;·&nbsp;
+      <a href="#">Termos de Uso</a>
+      &nbsp;·&nbsp;
+      <a href="https://shortsco.troque.app.br/" target="_blank">Trocas</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ══════════ COOKIE BANNER ══════════ -->
+<div id="ckb">
+  <div class="ck-txt">
+    <p><strong>Sua privacidade é importante.</strong> Utilizamos cookies para personalizar sua experiência. Ao continuar, você concorda com nossa <a href="https://www.shortsco.com.br/politica-de-privacidade/" target="_blank">Política de Privacidade</a>.</p>
+  </div>
+  <div class="ck-acts">
+    <button class="ck-ess" onclick="ckClose()">Apenas essenciais</button>
+    <button class="ck-acc" onclick="ckAccept()">Aceitar todos</button>
+  </div>
+</div>
+
+<!-- ══════════ JS ══════════ -->
+<script>
+  /* Header */
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('stuck', window.scrollY > 60);
+  }, { passive: true });
+
+  /* Reveal */
+  const rvEls = document.querySelectorAll('.rv');
+  const rvObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.07 });
+  rvEls.forEach(el => rvObs.observe(el));
+
+  /* Cookie */
+  window.addEventListener('load', () => {
+    if (!localStorage.getItem('rv_ck')) {
+      setTimeout(() => document.getElementById('ckb').classList.add('show'), 1600);
+    }
+  });
+  function ckAccept() {
+    localStorage.setItem('rv_ck', 'all');
+    document.getElementById('ckb').classList.remove('show');
+  }
+  function ckClose() {
+    localStorage.setItem('rv_ck', 'essential');
+    document.getElementById('ckb').classList.remove('show');
+  }
+</script>
+
+</body>
+</html>
+ENDOFFILE
+echo "✓ $(wc -l < /mnt/user-data/outputs/riviera.html) lines"
+Saída
+
+✓ 1108 lines
